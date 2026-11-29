@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf5ed">
+<title>MyDaily — Make every day count</title>
+<style>
+:root{--bg:#f3f7f1;--paper:#fff;--ink:#1e3028;--muted:#78867d;--green:#557b63;--green2:#e8f1e8;--line:#e5ebe4;--shadow:0 8px 28px rgba(35,60,43,.06);--red:#b95b55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px 24px 48px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;letter-spacing:-.7px}.logo{width:44px;height:44px;border-radius:15px;background:var(--green);color:white;display:grid;place-items:center;font-size:22px}.header-right{display:flex;gap:10px;align-items:center}.date-pill,.btn{border:1px solid var(--line);background:white;border-radius:13px;padding:10px 14px;color:var(--ink);font-weight:650}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.soft{background:var(--green2);border-color:transparent;color:var(--green)}.btn.small{padding:7px 10px;font-size:13px}.hero{padding:22px 0 24px}.eyebrow{font-size:12px;letter-spacing:2.2px;color:var(--green);font-weight:800}.hero h1{font-size:clamp(30px,5vw,43px);margin:12px 0 7px;letter-spacing:-1.7px}.hero p{color:var(--muted);font-size:17px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:8px 0 22px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.stat{padding:20px}.stat-icon{width:42px;height:42px;border-radius:14px;background:var(--green2);display:grid;place-items:center;font-size:20px;margin-bottom:16px}.stat-label{font-size:13px;color:var(--muted);font-weight:650}.stat-value{font-size:32px;font-weight:800;margin-top:5px;letter-spacing:-1px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.9fr);gap:18px}.panel{padding:22px;margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panel h2{font-size:21px;margin:0;letter-spacing:-.5px}.panel h3{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.task-list{display:grid;gap:10px}.task{border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;align-items:center;gap:11px}.task.done .task-title{text-decoration:line-through;color:#98a49b}.task input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none}.task-main{min-width:0;flex:1}.task-title{font-weight:700;overflow-wrap:anywhere}.task-meta{font-size:12px;color:var(--muted);margin-top:4px}.task-actions{display:flex;gap:5px}.icon-btn{border:0;background:transparent;color:var(--muted);padding:6px;border-radius:8px}.icon-btn:hover{background:var(--green2)}.empty{border:1px dashed #d9e2d8;border-radius:16px;padding:28px;text-align:center;color:var(--muted)}.progress-track{height:10px;background:#edf1ec;border-radius:99px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}.goal{padding:13px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal-top{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:9px}.goal-top span:last-child{color:var(--muted);font-size:13px}.goal-controls{display:flex;gap:7px;margin-top:9px}.goal-controls button{border:1px solid var(--line);background:white;border-radius:9px;padding:5px 9px}.form-row{display:flex;gap:8px}.field{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;color:var(--ink);outline:none}.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #557b631c}.task-form{display:grid;grid-template-columns:1fr 145px auto;gap:8px;margin-bottom:15px}.goal-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{padding:13px;border-radius:14px;background:#f7faf6}.quick strong{display:block;font-size:19px;margin-top:4px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20362a;color:white;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.hidden{display:none!important}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.app{padding:14px 14px 35px}.panel{padding:18px}.date-pill{display:none}}
+@media(max-width:440px){.task-form{grid-template-columns:1fr 1fr}.task-form input:first-child{grid-column:1/-1}.task-form button{grid-column:1/-1}.brand{font-size:20px}.stats{gap:10px}.stat{padding:15px}.stat-value{font-size:28px}.hero{padding-top:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">✦</div><span>MyDaily</span></div>
+  <div class="header-right"><div class="date-pill" id="todayDate"></div><button class="btn soft small" id="notifyBtn">🔔 Reminders</button></div>
+</header>
+<section class="hero">
+  <div class="eyebrow">YOUR DAY, YOUR PACE</div>
+  <h1 id="greeting">Good morning.</h1>
+  <p>Small steps make meaningful progress. Start with one thing.</p>
+</section>
+<section class="stats">
+  <div class="stat"><div class="stat-icon">▦</div><div class="stat-label">Today's tasks</div><div class="stat-value" id="totalCount">0</div></div>
+  <div class="stat"><div class="stat-icon">✓</div><div class="stat-label">Completed today</div><div class="stat-value" id="doneCount">0</div></div>
+  <div class="stat"><div class="stat-icon">☷</div><div class="stat-label">Remaining tasks</div><div class="stat-value" id="remainingCount">0</div></div>
+  <div class="stat"><div class="stat-icon">♨</div><div class="stat-label">Current streak</div><div class="stat-value"><span id="streakCount">0</span><span style="font-size:14px;font-weight:600;color:var(--muted)"> days</span></div></div>
+</section>
+<div class="layout">
+ <main>
+  <section class="panel">
+   <div class="panel-head"><h2>Today's Tasks</h2><span class="muted" id="taskDate"></span></div>
+   <form class="task-form" id="taskForm">
+    <input class="field" id="taskInput" placeholder="What do you need to do?" maxlength="100" required>
+    <input class="field" id="taskTime" type="time" aria-label="Reminder time">
+    <button class="btn primary" type="submit">＋ Add task</button>
+   </form>
+   <div class="task-list" id="taskList"></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><h2>Daily progress</h2><strong id="progressText">0%</strong></div>
+   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+   <p class="muted" id="progressMessage" style="font-size:13px;margin:12px 0 0">Every completed task is a step forward.</p>
+  </section>
+ </main>
+ <aside>
+  <section class="panel">
+   <div class="panel-head"><h2>My Goals</h2><span>🎯</span></div>
+   <div id="goalList"></div>
+   <form class="goal-form" id="goalForm"><input class="field" id="goalInput" placeholder="Add a goal..." maxlength="65" required><button class="btn primary" type="submit">Add</button></form>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><h2>Progress report</h2><span>📈</span></div>
+   <div class="quick-grid">
+    <div class="quick"><span class="muted" style="font-size:12px">This week</span><strong id="weekDone">0</strong><span class="muted" style="font-size:11px">tasks completed</span></div>
+    <div class="quick"><span class="muted" style="font-size:12px">Completion</span><strong id="weekRate">0%</strong><span class="muted" style="font-size:11px">all-time rate</span></div>
+   </div>
+   <p class="muted" style="font-size:12px;line-height:1.5;margin:14px 0 0">Your tasks and goals are saved in this browser on this device.</p>
+  </section>
+ </aside>
+</div>
+<div class="footer">Made for calmer, more focused days · MyDaily</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const load=(key, fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+let tasks=load('mydaily_tasks',[]), goals=load('mydaily_goals',[]), history=load('mydaily_history',{});
+const save=()=>{localStorage.setItem('mydaily_tasks',JSON.stringify(tasks));localStorage.setItem('mydaily_goals',JSON.stringify(goals));localStorage.setItem('mydaily_history',JSON.stringify(history))};
+const dateLabel=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+$('todayDate').textContent=dateLabel;$('taskDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const hour=new Date().getHours();$('greeting').textContent=hour<12?'Good morning.':hour<17?'Good afternoon.':'Good evening.';
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function streak(){let n=0,d=new Date();while(true){let key=d.toLocaleDateString('en-CA');if((history[key]||0)>0){n++;d.setDate(d.getDate()-1)}else break}return n}
+function render(){
+ const t=today(), todays=tasks.filter(x=>x.date===t), done=todays.filter(x=>x.done).length, total=todays.length, rate=total?Math.round(done/total*100):0;
+ $('totalCount').textContent=total;$('doneCount').textContent=done;$('remainingCount').textContent=total-done;$('streakCount').textContent=streak();
+ $('progressText').textContent=rate+'%';$('progressFill').style.width=rate+'%';$('progressMessage').textContent=total?(rate===100?'Amazing work — you completed everything today!':`${done} of ${total} tasks completed. Keep going at your own pace.`):'Add a task to start tracking your progress.';
+ $('taskList').innerHTML='';
+ if(!todays.length){$('taskList').innerHTML='<div class="empty">🌱<br><strong style="display:block;color:var(--ink);margin:8px 0 4px">A fresh page for today</strong>No tasks yet. Add one small thing to begin.</div>'}
+ todays.sort((a,b)=>(a.time||'').localeCompare(b.time||'')).forEach(task=>{
+  const el=document.createElement('div');el.className='task'+(task.done?' done':'');
+  const check=document.createElement('input');check.type='checkbox';check.checked=task.done;check.setAttribute('aria-label','Mark task complete');check.onchange=()=>{task.done=check.checked;refreshHistory();save();render()};
+  const main=document.createElement('div');main.className='task-main';const title=document.createElement('div');title.className='task-title';title.textContent=task.title;const meta=document.createElement('div');meta.className='task-meta';meta.textContent=task.time?'Reminder · '+task.time:'Today';main.append(title,meta);
+  const del=document.createElement('button');del.className='icon-btn';del.textContent='✕';del.title='Delete task';del.onclick=()=>{tasks=tasks.filter(x=>x.id!==task.id);refreshHistory();save();render()};
+  el.append(check,main,del);$('taskList').append(el);
+ });
+ $('goalList').innerHTML='';
+ if(!goals.length)$('goalList').innerHTML='<p class="muted" style="font-size:13px">Add a goal you want to work towards.</p>';
+ goals.forEach(g=>{const wrap=document.createElement('div');wrap.className='goal';const top=document.createElement('div');top.className='goal-top';const name=document.createElement('span');name.textContent=g.name;const val=document.createElement('span');val.textContent=g.value+'/ '+g.target;top.append(name,val);const track=document.createElement('div');track.className='progress-track';const fill=document.createElement('div');fill.className='progress-fill';fill.style.width=Math.min(100,g.value/g.target*100)+'%';track.append(fill);const controls=document.createElement('div');controls.className='goal-controls';const add=document.createElement('button');add.textContent='+1';add.onclick=()=>{g.value=Math.min(g.target,g.value+1);save();render()};const sub=document.createElement('button');sub.textContent='−1';sub.onclick=()=>{g.value=Math.max(0,g.value-1);save();render()};const remove=document.createElement('button');remove.textContent='Remove';remove.onclick=()=>{goals=goals.filter(x=>x.id!==g.id);save();render()};controls.append(add,sub,remove);wrap.append(top,track,controls);$('goalList').append(wrap)});
+ const weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);let weekly=tasks.filter(x=>new Date(x.date+'T00:00:00')>=new Date(weekStart.toDateString())&&x.done).length;let allDone=tasks.filter(x=>x.done).length;let allRate=tasks.length?Math.round(allDone/tasks.length*100):0;$('weekDone').textContent=weekly;$('weekRate').textContent=allRate+'%';
+}
+function refreshHistory(){const t=today();history[t]=tasks.filter(x=>x.date===t&&x.done).length}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const title=$('taskInput').value.trim();if(!title)return;tasks.push({id:Date.now(),title,time:$('taskTime').value,date:today(),done:false});$('taskInput').value='';$('taskTime').value='';save();render();toast('Task added')});
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();const name=$('goalInput').value.trim();if(!name)return;goals.push({id:Date.now(),name,value:0,target:7});$('goalInput').value='';save();render();toast('Goal added — target is 7 steps')});
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){toast('Notifications are not supported in this browser');return}let p=await Notification.requestPermission();toast(p==='granted'?'Reminders enabled for this browser':'Notification permission not enabled')};
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date().toTimeString().slice(0,5);tasks.filter(x=>x.date===today()&&x.time===now&&!x.done&&!x.notified).forEach(x=>{new Notification('MyDaily reminder',{body:x.title});x.notified=true;save()})}
+setInterval(checkReminders,30000);render();
+</script>
+</body>
+</html>
